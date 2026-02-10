@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forever Valentine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #ffafbd, #ffc3a0);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    max-width: 700px;
+    padding: 30px;
+    animation: fadeIn 1.5s ease;
+}
+
+h1 {
+    font-size: 2.8em;
+    text-shadow: 0 0 20px rgba(255,255,255,0.6);
+}
+
+p {
+    font-size: 1.25em;
+    line-height: 1.7;
+}
+
+button {
+    background: white;
+    color: #ff4d6d;
+    border: none;
+    padding: 16px 28px;
+    font-size: 1.1em;
+    border-radius: 35px;
+    cursor: pointer;
+    margin: 12px;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.12);
+}
+
+.hidden {
+    display: none;
+}
+
+#countdown {
+    font-size: 2em;
+    margin: 20px 0;
+}
+
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 24px;
+    animation: floatUp 7s linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-120vh); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1b2d5e6c47.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="container" id="page1">
+    <h1>Hey My Love ❤️</h1>
+    <p>I created something special… only for you</p>
+    <div id="countdown"></div>
+    <button onclick="trust()">Click if you trust me 💌</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container hidden" id="page2">
+    <h1>My Dearest <span id="herName"></span> 💖</h1>
+    <p>
+        You walked into my life quietly,<br>
+        but you became my loudest happiness.<br><br>
+        Every smile of yours feels like home.
+    </p>
+
+    <p style="font-size:1.5em;margin-top:25px;">
+        <strong>Will you be my Valentine? 💕</strong>
+    </p>
+
+    <button onclick="yesValentine()">YES 😍</button>
+    <button id="noBtn1" onmouseover="runAway(this)">NO 🙈</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="container hidden" id="page3">
+    <h1>My Heart is Smiling 💖</h1>
+    <p style="font-size:1.4em;">
+        Since you said YES…<br><br>
+        <strong>Can I take you on a date this Valentine’s Day? 🌹</strong>
+    </p>
+
+    <button onclick="finalYes()">YES 💘</button>
+    <button id="noBtn2" onmouseover="runAway(this)">NO 😜</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="container hidden" id="page4">
+    <h1>It’s a Date 😍💖</h1>
+    <p style="font-size:1.5em;">
+        I can’t wait to hold your hand,<br>
+        laugh with you, and make memories.<br><br>
+        You are my forever Valentine 💕
+    </p>
+</div>
+
+<script>
+// ✏️ CHANGE NAME HERE
+const girlfriendName = "nikee baby";
+
+// COUNTDOWN
+const targetDate = new Date("Feb 14, 2026 00:00:00").getTime();
+const countdownEl = document.getElementById("countdown");
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const m = Math.floor((diff%(1000*60*60))/(1000*60));
+    const s = Math.floor((diff%(1000*60))/1000);
+    countdownEl.innerHTML = `${d}d ${h}h ${m}m ${s}s`;
+}, 1000);
+
+// PAGE TRANSITIONS
+function trust() {
+    pageSwitch("page1","page2");
+    document.getElementById("herName").innerText = girlfriendName;
+    document.getElementById("music").play();
+    hearts();
+}
+
+function yesValentine() {
+    pageSwitch("page2","page3");
+}
+
+function finalYes() {
+    pageSwitch("page3","page4");
+}
+
+// NO BUTTON RUNS AWAY
+function runAway(btn) {
+    btn.style.position = "absolute";
+    btn.style.left = Math.random() * 80 + "vw";
+    btn.style.top = Math.random() * 80 + "vh";
+}
+
+// SWITCH PAGES
+function pageSwitch(hide, show) {
+    document.getElementById(hide).classList.add("hidden");
+    document.getElementById(show).classList.remove("hidden");
+}
+
+// HEARTS
+function hearts() {
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerText = "💖";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 7000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
+
+
